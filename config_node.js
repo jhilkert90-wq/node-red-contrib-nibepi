@@ -90,7 +90,9 @@ module.exports = function(RED) {
                                     nibe.setConfig(config);
                                 }
                                 if(config.home['adjust_'+system]!==undefined) {
-                                    out = out+Number(config.home['adjust_'+system]);
+                                    // Ignore a broken stored value instead of turning the whole result into NaN.
+                                    let adjust = Number(config.home['adjust_'+system]);
+                                    if(Number.isFinite(adjust)) out = out+adjust;
                                 }
                                 if(out>10) out = 10;
                                 if(out<-10) out = -10;
@@ -2802,7 +2804,7 @@ const checkTranslation = (node) => {
             nibeData.emit(req.params.id,req.body.data);
             //handleMQTT(req.body);
         });
-        RED.httpAdmin.get('/config', function(req, res) {
+        RED.httpAdmin.get('/config', RED.auth.needsPermission("nibe-config.read"), function(req, res) {
             res.json(nibe.getConfig());
         });
         async function saveGraph() {

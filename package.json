@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "nibepi": "github:anerdins/nibepi#1.2.1",
+    "nibepi": "github:jhilkert90-wq/nibepi#1.2.2",
     "node-cron": "^2.0.3",
     "node-red-dashboard": "~3.1.5",
     "node-red-node-ui-list": "~0.3.6",
@@ -36,5 +36,5 @@
     "start": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "version": "1.2.1"
+  "version": "1.2.2"
 }
