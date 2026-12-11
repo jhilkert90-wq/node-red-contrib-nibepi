@@ -123,7 +123,7 @@ module.exports = function(RED) {
                 }
                 node.send({graph:config.select,payload:buildGraph(arr)});
             } else if(config.select=="diagnostic_defrost") {
-                if(conf.system.pump!==undefined && (conf.system.pump=="F730" || conf.system.pump=="F750")) {
+                if(conf.system.pump!==undefined && (conf.system.pump=="F730" || conf.system.pump=="F750" || conf.system.pump=="VVM500")) {
                     let arr = [
                         {name:"Gångtid (m)",register:"cpr_runtime"},
                         {name:"Avfrostningstid (m)",register:"defrosting"}
@@ -133,7 +133,7 @@ module.exports = function(RED) {
                     node.send({graph:config.select,enabled:false});
                 }
             } else if(config.select=="efficiency_graph") {
-                if(conf.system.pump!==undefined && (conf.system.pump=="F730" || conf.system.pump=="F750")) {
+                if(conf.system.pump!==undefined && (conf.system.pump=="F730" || conf.system.pump=="F750" || conf.system.pump=="VVM500")) {
                     let arr = [
                         {name:"Gångtid (%)",register:"cpr_uptime",chart:"pie"},
                         {name:"Avfrostningstid (%)",register:"cpr_downtime",chart:"pie"}
@@ -291,4 +291,4 @@ module.exports = function(RED) {
         });
     }
     RED.nodes.registerType("nibe-graph",nibeGraph);
-}
+}
