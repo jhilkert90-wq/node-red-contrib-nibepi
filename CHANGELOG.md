@@ -4,6 +4,11 @@ All notable changes of this fork. Format: [Keep a Changelog](https://keepachange
 
 ## [Unreleased]
 
+### Security
+- `node-red-dashboard` range `~3.1.5` → `^3.6.6`: the old range pulled in a second, outdated
+  dashboard with vulnerable `socket.io-parser`, `ws` and `cookie` (`npm audit`: 3 high).
+  node-red-dashboard 3.x is no longer maintained upstream.
+
 ### Added
 - VVM500 register overrides (`models.VVM500` in `dataregister.json`), merged only for that pump.
 - Options: `weather.provider` (`openmeteo` default, `smhi`); `price.pv_enable`, `pv_host`,

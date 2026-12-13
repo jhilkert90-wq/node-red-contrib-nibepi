@@ -2,7 +2,7 @@
   "dependencies": {
     "nibepi": "github:jhilkert90-wq/nibepi#1.2.2",
     "node-cron": "^2.0.3",
-    "node-red-dashboard": "~3.1.5",
+    "node-red-dashboard": "^3.6.6",
     "node-red-node-ui-list": "~0.3.6",
     "suncalc": "^1.8.0"
   },
